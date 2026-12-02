@@ -1,0 +1,433 @@
+[
+ {
+  "schemaVersion": 1,
+  "id": "c_barb",
+  "name": "Hrodgar Vasfogú",
+  "identity": {
+   "sex": "male",
+   "ageCategory": "Ifjúkor",
+   "homeland": "Észak",
+   "alignment": "Káosz"
+  },
+  "race": "Ember",
+  "class": "Harcos",
+  "selections": {
+   "iskola": "Barbár"
+  },
+  "backgrounds": [],
+  "pointBuy": {
+   "Erő": 17,
+   "Gyorsaság": 13,
+   "Ügyesség": 13,
+   "Állóképesség": 16,
+   "Egészség": 16,
+   "Karizma": 13,
+   "Intelligencia": 12,
+   "Akaraterő": 13,
+   "Asztrál": 12,
+   "Érzékelés": 13
+  },
+  "levels": [
+   {
+    "level": 1,
+    "allocations": [
+     {
+      "target": "Fp",
+      "points": 5
+     }
+    ],
+    "skillPurchases": [
+     {
+      "skill": "Fegyverhasználat",
+      "subtype": "csatabárdok",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "skill": "Lélektan",
+      "from": 0,
+      "to": 1
+     },
+     {
+      "skill": "Úszás",
+      "to": 3
+     }
+    ],
+    "hmAssignments": [
+     {
+      "channel": "TÉ",
+      "amount": 3
+     }
+    ],
+    "statIncreases": []
+   },
+   {
+    "level": 2,
+    "allocations": [],
+    "skillPurchases": [
+     {
+      "id": "v-axe",
+      "skill": "Fegyverhasználat",
+      "subtype": "kétkezes csatabárd",
+      "parent": "csatabárdok",
+      "from": 2,
+      "to": 3
+     },
+     {
+      "skill": "Harctéri gyakorlat",
+      "to": 3
+     }
+    ],
+    "hmAssignments": [],
+    "grantedHmAssignments": [
+     {
+      "channel": "KÉ",
+      "amount": 1
+     }
+    ],
+    "statIncreases": [
+     {
+      "stat": "Érzékelés",
+      "amount": 1,
+      "source": "kap"
+     }
+    ]
+   },
+   {
+    "level": 3,
+    "allocations": [
+     {
+      "target": "Fp",
+      "points": 2
+     }
+    ],
+    "skillPurchases": [
+     {
+      "skill": "Fájdalomtűrés",
+      "to": 4
+     }
+    ],
+    "hmAssignments": [
+     {
+      "channel": "VÉ",
+      "amount": 1
+     }
+    ],
+    "grantedHmAssignments": [
+     {
+      "channel": "TÉ",
+      "amount": 1
+     }
+    ],
+    "statIncreases": []
+   }
+  ],
+  "kmAdjustments": [],
+  "inventory": [],
+  "vitalsState": {
+   "Ép": 11,
+   "Fp": 26
+  },
+  "concept": "Északi barbár, a fjordok réme",
+  "adottsag": {
+   "Erő": 2
+  },
+  "grantedBgLevels": {
+   "Mágiatagadás": 3
+  },
+  "fok4Bonuses": [
+   {
+    "skill": "Fájdalomtűrés",
+    "stat": "Állóképesség"
+   }
+  ],
+  "weapons": [
+   "kétkezes csatabárd",
+   "hajítóbárd"
+  ],
+  "activeWeapon": "kétkezes csatabárd",
+  "armor": "láncing",
+  "inventoryText": "medvebőr köpeny\nivókürt\n3 nap élelem"
+ },
+ {
+  "schemaVersion": 1,
+  "id": "c_bard",
+  "name": "Yhendorn Ularis",
+  "concept": "Vándorló elf énekmondó",
+  "identity": {
+   "alignment": "Élet",
+   "homeland": "Erion",
+   "sex": "male",
+   "ageCategory": "Ifjúkor"
+  },
+  "race": "Elf",
+  "class": "Bárd",
+  "selections": {
+   "iskola": "Vándorló dalnok"
+  },
+  "backgrounds": [],
+  "pointBuy": {
+   "Erő": 12,
+   "Gyorsaság": 16,
+   "Ügyesség": 15,
+   "Állóképesség": 12,
+   "Egészség": 13,
+   "Karizma": 16,
+   "Intelligencia": 15,
+   "Akaraterő": 12,
+   "Asztrál": 12,
+   "Érzékelés": 12
+  },
+  "levels": [
+   {
+    "level": 1,
+    "allocations": [
+     {
+      "target": "Fp",
+      "points": 4
+     },
+     {
+      "target": "HM",
+      "points": 6
+     },
+     {
+      "target": "Mana",
+      "points": 4
+     }
+    ],
+    "skillPurchases": [
+     {
+      "skill": "Úszás",
+      "from": 0,
+      "to": 2
+     },
+     {
+      "skill": "Futás",
+      "from": 0,
+      "to": 2
+     }
+    ],
+    "hmAssignments": [
+     {
+      "channel": "KÉ",
+      "amount": 1
+     },
+     {
+      "channel": "TÉ",
+      "amount": 1
+     },
+     {
+      "channel": "VÉ",
+      "amount": 2
+     },
+     {
+      "channel": "CÉ",
+      "amount": 2
+     }
+    ],
+    "statIncreases": []
+   }
+  ],
+  "kmAdjustments": [],
+  "inventory": [],
+  "vitalsState": {
+   "Ép": 9,
+   "Fp": 19,
+   "Mana": 3
+  },
+  "weapons": [
+   "rapír",
+   "tőr"
+  ],
+  "activeWeapon": "rapír",
+  "armor": "bőrpáncél",
+  "inventoryText": "lant\nutazóköpeny\n2 fáklya\nkötél (10 láb)\n12 ezüst",
+  "companions": [
+   {
+    "id": "comp_szelfuto",
+    "name": "Villám",
+    "species": "Ló — Utazó / egyéb",
+    "preset": "lo-utazo",
+    "stats": {
+     "termet": "N",
+     "meret": "3",
+     "sebSzaraz": 60,
+     "sebViz": 20,
+     "sebLevego": 0,
+     "idoigeny": "4",
+     "ke": 16,
+     "te": 25,
+     "ve": 50,
+     "sebzes": "1k10",
+     "epMax": 25,
+     "fpMax": 35,
+     "asztralME": 0,
+     "mentalME": 0,
+     "meregEllenallas": 3,
+     "tp": ""
+    },
+    "ep": 21,
+    "fp": 35
+   }
+  ]
+ },
+ {
+  "schemaVersion": 1,
+  "id": "c_pap",
+  "name": "Ardin Teodor",
+  "identity": {
+   "sex": "male",
+   "ageCategory": "Felnőttkor",
+   "homeland": "Erigow",
+   "alignment": "Rend"
+  },
+  "race": "Ember",
+  "class": "Pap",
+  "selections": {
+   "rend": "Domvik-pap"
+  },
+  "backgrounds": [
+   {
+    "background": "Vagyon",
+    "source": "chosen",
+    "acquiredAtLevel": 1,
+    "level": 2
+   }
+  ],
+  "pointBuy": {
+   "Erő": 12,
+   "Gyorsaság": 13,
+   "Ügyesség": 13,
+   "Állóképesség": 14,
+   "Egészség": 14,
+   "Karizma": 13,
+   "Intelligencia": 16,
+   "Akaraterő": 15,
+   "Asztrál": 16,
+   "Érzékelés": 15
+  },
+  "levels": [
+   {
+    "level": 1,
+    "allocations": [
+     {
+      "target": "Kegy",
+      "points": 5
+     }
+    ],
+    "skillPurchases": [
+     {
+      "skill": "Vallásismeret",
+      "subtype": "Domvik",
+      "to": 4
+     }
+    ],
+    "hmAssignments": [],
+    "statIncreases": []
+   },
+   {
+    "level": 2,
+    "allocations": [
+     {
+      "target": "Kegy",
+      "points": 2
+     }
+    ],
+    "skillPurchases": [],
+    "hmAssignments": [],
+    "statIncreases": []
+   }
+  ],
+  "kmAdjustments": [],
+  "inventory": [],
+  "vitalsState": {
+   "Ép": 14,
+   "Fp": 21,
+   "Kegy": 8
+  },
+  "concept": "Domvik inkvizítora, a hit pallosa",
+  "weapons": [
+   "egykezes buzogány"
+  ],
+  "activeWeapon": "egykezes buzogány",
+  "armor": "mellvért",
+  "shield": "Pajzs, közepes"
+ },
+ {
+  "schemaVersion": 1,
+  "id": "c_mage",
+  "name": "Selyra Avenor",
+  "identity": {
+   "sex": "female",
+   "ageCategory": "Ifjúkor",
+   "homeland": "Ilanor",
+   "alignment": "Rend"
+  },
+  "race": "Ember",
+  "class": "Varázsló",
+  "selections": {
+   "iskola": "Doran"
+  },
+  "backgrounds": [],
+  "pointBuy": {
+   "Erő": 10,
+   "Gyorsaság": 13,
+   "Ügyesség": 13,
+   "Állóképesség": 14,
+   "Egészség": 14,
+   "Karizma": 13,
+   "Intelligencia": 17,
+   "Akaraterő": 16,
+   "Asztrál": 15,
+   "Érzékelés": 15
+  },
+  "levels": [
+   {
+    "level": 1,
+    "allocations": [
+     {
+      "target": "Mana",
+      "points": 3
+     }
+    ],
+    "skillPurchases": [
+     {
+      "skill": "Élettan",
+      "to": 2
+     }
+    ],
+    "hmAssignments": [],
+    "statIncreases": []
+   }
+  ],
+  "kmAdjustments": [],
+  "inventory": [],
+  "vitalsState": {
+   "Ép": 12,
+   "Fp": 31,
+   "Mana": 2,
+   "Psi": 15
+  },
+  "concept": "Doran tanítványa, a szavak hatalmának kutatója",
+  "fok4Bonuses": [
+   {
+    "skill": "Pszi",
+    "subtype": "kyr",
+    "stat": "Akaraterő"
+   }
+  ],
+  "pathChoices": [
+   {
+    "skill": "Pszi",
+    "subtype": "kyr",
+    "trigger": "Pszi fa",
+    "value": "tudat"
+   }
+  ],
+  "weapons": [
+   "hosszú bot",
+   "tőr"
+  ],
+  "activeWeapon": "hosszú bot"
+ }
+]

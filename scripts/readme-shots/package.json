@@ -1,0 +1,12 @@
+{
+  "name": "codex-magica-readme-shots",
+  "private": true,
+  "description": "Takes the README screenshots (docs/assets/*.webp) from a production build of the app.",
+  "type": "module",
+  "scripts": {
+    "shots": "node shoot.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "26.0.0"
+  }
+}
