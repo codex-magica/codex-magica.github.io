@@ -50,7 +50,7 @@ export const ModalShell: React.FC<{
       sx={{ WebkitTapHighlightColor: "transparent" }}>
       {/* vh resolves against the REAL viewport, but #root's desktop scaling (--app-zoom, index.css)
           multiplies rendered lengths — divide so "92vh" still means 92% of the screen when scaled. */}
-      <ParchPanel role="dialog" aria-modal="true" onClick={(e: React.MouseEvent) => e.stopPropagation()} borderRadius="12px" p={0} w={width} maxH={`calc((${maxH}) / var(--app-zoom, 1))`} display="flex" flexDirection="column" overflow="hidden" boxShadow="modal">
+      <ParchPanel role="dialog" aria-modal="true" onClick={(e: React.MouseEvent) => e.stopPropagation()} layerStyle="squircle12" p={0} w={width} maxH={`calc((${maxH}) / var(--app-zoom, 1))`} display="flex" flexDirection="column" overflow="hidden" boxShadow="modal">
         {children}
       </ParchPanel>
     </Box>

@@ -1,4 +1,5 @@
 import { extendTheme } from "@chakra-ui/react";
+import { squircleLayerStyles } from "./ui/squircle";
 
 const theme = extendTheme({
   config: {
@@ -21,6 +22,7 @@ const theme = extendTheme({
       textTransform: 'uppercase',
     },
   },
+  layerStyles: squircleLayerStyles, // squircle corners where supported (ui/squircle.ts)
   shadows: {
     popover: '0 16px 40px rgba(0,0,0,.32)',
     modal: '0 24px 64px rgba(0,0,0,.42)',

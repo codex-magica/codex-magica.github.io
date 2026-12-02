@@ -6,7 +6,8 @@
 export const FIELD_SX = {
   bg: "fieldBg",
   borderColor: "fieldBd",
-  borderRadius: "9px",
+  borderRadius: "9px", // kept: Chakra's own field style would otherwise beat the layer style's base radius
+  layerStyle: "squircle9", // + squircle corners where supported (ui/squircle.ts)
   color: "fg",
   focusBorderColor: "accent",
 } as const;

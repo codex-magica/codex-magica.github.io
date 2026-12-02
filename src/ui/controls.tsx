@@ -20,7 +20,7 @@ const ZONE_ICON: Record<string, React.ReactNode> = {
 // With a `kind`, phones show the zone icon instead of the label (the label stays as the tooltip).
 export const ZoneBtn: React.FC<{ active: boolean; onClick: () => void; kind?: "karakter" | "kompendium"; children: React.ReactNode }> = ({ active, onClick, kind, children }) => (
   <Box as="button" type="button" onClick={onClick} title={typeof children === "string" ? children : undefined} aria-label={typeof children === "string" ? children : undefined}
-    px={{ base: kind ? "13px" : "11px", md: "15px" }} py="7px" borderRadius="8px" fontWeight={700} fontSize="14px" whiteSpace="nowrap"
+    px={{ base: kind ? "13px" : "11px", md: "15px" }} py="7px" layerStyle="squircle8" fontWeight={700} fontSize="14px" whiteSpace="nowrap"
     display="inline-flex" alignItems="center" justifyContent="center" minH="30px"
     bg={active ? "accentSoft" : "transparent"} color={active ? "accentTx" : "muted"} transition="background .12s, color .12s">
     {kind ? (
@@ -37,7 +37,7 @@ export const ZoneBtn: React.FC<{ active: boolean; onClick: () => void; kind?: "k
 // The complete Karakter/Kompendium switch pill — shared by ZoneBar, AppShell and the compendium's
 // merged mobile bar so the markup can't drift apart.
 export const ZoneSwitch: React.FC<{ active: "karakter" | "kompendium"; onKarakter: () => void; onKompendium: () => void }> = ({ active, onKarakter, onKompendium }) => (
-  <HStack gap="3px" bg="fieldBg" border="1px solid" borderColor="hair" borderRadius="10px" p="3px" flexShrink={0}>
+  <HStack gap="3px" bg="fieldBg" border="1px solid" borderColor="hair" layerStyle="squircle10" p="3px" flexShrink={0}>
     <ZoneBtn kind="karakter" active={active === "karakter"} onClick={onKarakter}>Karakter</ZoneBtn>
     <ZoneBtn kind="kompendium" active={active === "kompendium"} onClick={onKompendium}>Kompendium</ZoneBtn>
   </HStack>

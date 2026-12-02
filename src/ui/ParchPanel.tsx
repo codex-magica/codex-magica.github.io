@@ -34,7 +34,7 @@ export const ParchPanel: React.FC<BoxProps & { style?: React.CSSProperties }> = 
   );
   return (
     <Box
-      borderRadius="9px"
+      layerStyle="squircle9"
       p={{ base: "20px", md: "16px" }}
       color="fg"
       border="1px solid"
