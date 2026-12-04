@@ -10,9 +10,10 @@
 //   --phone <style>     the phone frame for "mobile": modern (default), stacked or classic
 //   CHROME=<path>       the Chrome to use (default: Google Chrome's usual place on macOS)
 //
-// Needs Google Chrome; nothing else outside this folder's own dependencies.
+// Needs Google Chrome, and the app's own dependencies (npm install in the repo root: it builds the app
+// with the repo's Vite). The images are written only when every one of them was taken without errors.
 import { spawn } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -114,6 +115,44 @@ async function click(page, match, selector = "button,[role=button],a,tr") {
 
 const openCharacter = (page, name) => click(page, new RegExp(`^${name}`));
 
+// Phone pages are longer than the screen, so the screen's bottom edge would cut through a card. For the
+// screenshot only (nothing is saved), the page is made to end cleanly just above the page dots: the card
+// reaching past that line is shortened to its last complete row, and cards starting below it are hidden.
+async function endOnWholeContent(page) {
+  await page.evaluate(() => {
+    const dots = document.querySelector('[aria-label="1. oldal"]')?.parentElement;
+    const scroller = dots?.previousElementSibling;
+    if (!dots || !scroller) throw new Error("phone pager not found");
+    const limit = dots.getBoundingClientRect().top - 12;
+    const col = [...scroller.children].find((c) => {
+      const r = c.getBoundingClientRect();
+      return r.left >= -1 && r.right <= innerWidth + 1;
+    });
+    const cards = col.children.length === 1 ? [...col.firstElementChild.children] : [...col.children];
+    for (const card of cards) {
+      const r = card.getBoundingClientRect();
+      if (r.bottom <= limit) continue;
+      const pad = parseFloat(getComputedStyle(card).paddingBottom) || 0;
+      // what a cut mustn't cross: text and icons, and anything drawn as a box (a tile, a field)
+      const boxy = (e) => {
+        const cs = getComputedStyle(e);
+        return cs.backgroundColor !== "rgba(0, 0, 0, 0)" || parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      };
+      const atoms = [...card.querySelectorAll("*")].filter((e) => e.children.length === 0 || e.tagName === "svg" || boxy(e));
+      const leaves = atoms.map((e) => e.getBoundingClientRect()).filter((b) => b.height > 0 && b.width > 0);
+      // the lowest line, above the limit, that no element crosses
+      const cuts = leaves.map((b) => b.bottom).filter((y) => y + pad <= limit && !leaves.some((b) => b.top < y - 0.5 && b.bottom > y + 0.5));
+      const cut = cuts.length ? Math.max(...cuts) : null;
+      if (cut === null || cut - r.top < 90) card.style.display = "none"; // too little of it would show
+      else {
+        Object.assign(card.style, { height: `${Math.ceil(cut - r.top + pad)}px`, overflow: "hidden" });
+        for (const e of atoms) if (e.getBoundingClientRect().top >= cut - 0.5) e.style.visibility = "hidden"; // nothing peeks into the bottom padding
+      }
+    }
+  });
+  await sleep(200);
+}
+
 // Each scene: how to get there, what to keep, and the frame. `clip`: the part of the viewport kept (CSS px).
 const SCENES = [
   {
@@ -185,22 +224,22 @@ const SCENES = [
 
 // ── frames → WebP ─────────────────────────────────────────────────────────────────────────────────
 async function compose(browser, work, name, mode, html, extraCss = "") {
+  const stage = join(work, "out"); // copied to OUT at the end, if the whole run went well
   const page = await browser.newPage();
   await page.setViewport({ width: 1400, height: 900, deviceScaleFactor: 2 });
   writeFileSync(join(work, "frame.html"), `<!doctype html><html><head><meta charset=utf-8><style>${baseCss(THEME[mode])}\n${extraCss}</style></head><body>${html}</body></html>`);
   await page.goto(pathToFileURL(join(work, "frame.html")).href, { waitUntil: "load" });
   await page.evaluate(() => Promise.all([...document.images].map((i) => i.decode())));
   const body = await page.$("body");
-  const file = join(OUT, `${name}-${mode}.webp`);
-  await body.screenshot({ path: file, type: "webp", quality: WEBP_QUALITY, omitBackground: true });
+  mkdirSync(stage, { recursive: true });
+  await body.screenshot({ path: join(stage, `${name}-${mode}.webp`), type: "webp", quality: WEBP_QUALITY, omitBackground: true });
   await page.close();
-  console.log("wrote", file);
+  console.log("took", `${name}-${mode}`);
 }
 
 // ── run ───────────────────────────────────────────────────────────────────────────────────────────
 const app = await startApp();
 const work = mkdtempSync(join(tmpdir(), "cm-shots-"));
-mkdirSync(OUT, { recursive: true });
 const browser = await puppeteer.launch({
   executablePath: CHROME,
   args: ["--force-color-profile=srgb", "--font-render-hinting=none", "--hide-scrollbars", "--allow-file-access-from-files"],
@@ -216,7 +255,7 @@ try {
       await s.go(page);
       const png = join(work, `${s.name}-${mode}.png`);
       await page.screenshot({ path: png, ...(s.clip ? { clip: s.clip } : {}) });
-      await compose(browser, work, s.name, mode, s.frame(png));
+      await compose(browser, work, s.name, mode, s.frame(pathToFileURL(png).href));
     }
     if (want("mobile")) {
       await page.setViewport(PHONE_VIEW);
@@ -225,20 +264,23 @@ try {
       const shots = [];
       for (const i of [1, 2, 3]) {
         if (i > 1) await click(page, new RegExp(`^${i}\\. oldal$`));
+        await endOnWholeContent(page);
         const png = join(work, `mobile${i}-${mode}.png`);
         await page.screenshot({ path: png });
-        shots.push({ src: png, statusBg: await page.evaluate(() => getComputedStyle(document.body).backgroundColor) });
+        shots.push({ src: pathToFileURL(png).href, statusBg: await page.evaluate(() => getComputedStyle(document.body).backgroundColor) });
       }
       const { css, body } = phonesFrame(THEME[mode], PHONE, shots);
       await compose(browser, work, "mobile", mode, body, css);
     }
   }
+  if (errors.length) throw new Error(`page errors, nothing written: ${errors.join(" | ")}`);
+  mkdirSync(OUT, { recursive: true });
+  for (const f of readdirSync(join(work, "out"))) {
+    copyFileSync(join(work, "out", f), join(OUT, f));
+    console.log("wrote", join(OUT, f));
+  }
 } finally {
   await browser.close();
   app.stop();
   rmSync(work, { recursive: true, force: true });
-}
-if (errors.length) {
-  console.error("page errors:", errors);
-  process.exit(1);
 }
