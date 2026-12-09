@@ -1,6 +1,6 @@
 {
   "name": "codex-magica",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "description": "Digital compendium and character sheet for the Hungarian M.A.G.U.S. tabletop RPG (Új Törvénykönyv), built from a scanned 514-page rulebook.",
