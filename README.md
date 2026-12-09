@@ -10,16 +10,17 @@
 **A digital compendium and character sheet for _M.A.G.U.S._, the classic Hungarian tabletop RPG,<br>
 built from a scanned copy of the _Új Törvénykönyv_ rulebook.**
 
-Runs in the browser · installs to the home screen · works offline · optional sync through your own Google Drive
+Runs in the browser · works with your AI · installs to the home screen · works offline · syncs through your own Google Drive
 
 [**Open the app**](https://codex-magica.github.io/) · **English** · [Magyar](README.hu.md)
 
-[Features](#features) · [Install it](#use-it) · [How it was built](#how-it-was-built)
+[Features](#features) · [With your AI](#let-your-ai-do-the-bookkeeping) · [Get started](#get-started) · [How it was built](#how-it-was-built)
 
 [![CI](https://github.com/codex-magica/codex-magica.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/codex-magica/codex-magica.github.io/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React 19](https://img.shields.io/badge/React_19-149ECA?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+[![MCP](https://img.shields.io/badge/MCP-1A1A1A?logo=modelcontextprotocol&logoColor=white)](#let-your-ai-do-the-bookkeeping)
 ![PWA: works offline](https://img.shields.io/badge/PWA-works_offline-5A0FC8?logo=pwa&logoColor=white)
 [![Code license: MIT](https://img.shields.io/badge/code-MIT-6E7781)](LICENSE)
 
@@ -29,8 +30,10 @@ Runs in the browser · installs to the home screen · works offline · optional 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
-  <img src="docs/assets/hero-light.webp" alt="The character sheet of a level-1 elf bard: attributes, combat values, skills, bard spells and equipment">
+  <img src="docs/assets/hero-light.webp" alt="The character sheet of a level-2 elf bard: attributes, combat values, skills, bard spells and equipment, with the AI assistant connected">
 </picture>
+
+<p align="center"><b>🤖 Works with your AI:</b> ask Claude, ChatGPT or another AI app to level up a character or build an NPC, with the app's own rules. <a href="#let-your-ai-do-the-bookkeeping">See how</a></p>
 
 ## Why this exists
 
@@ -46,24 +49,13 @@ Codex Magica turns the book into:
 
 - 📖 **A searchable compendium**: every skill, spell, prayer, psi discipline, weapon, armor and poison, each with its rules text, plus character-creation tables for attributes, races, classes and backgrounds.
 - 🧙 **A guided character builder**: race, class, school, backgrounds, point-buy, per-level skill purchases and level-ups, with the book's costs and prerequisites enforced. It works just as well for the game master's NPCs as for player characters.
+- 🤖 **Rules your AI can use**: Claude or another AI app can level up characters and build NPCs for you, using the app's own rules engine, while the app is open.
 - 📜 **A live character sheet for the table**: hit points and pain points, mana, conditions, weapons and armor, companions. It works on a phone, an iPad or a desktop.
 - 📱 **An app you can take anywhere**: it installs to the home screen without an app store, works offline, and can keep your characters in sync across devices through your own Google Drive.
 
 It covers 12 classes, 6 races, 83 skills, 636 spells, prayers and psi disciplines, 83 weapons and 21 armors
-and shields. The UI is in Hungarian, like the game.
-
-### Under the hood, in short
-
-- **A 514-page scanned rulebook turned into data** by an OCR + LLM pipeline, then proofread by hand
-  ([how](#1--from-a-scanned-pdf-to-markdown)).
-- **A pure rules engine:** every value on the sheet is recomputed from the character's per-level decisions,
-  with its provenance, and golden snapshot tests pin the rules ([how](#2--from-text-to-a-rules-engine)).
-- **Local-first sync with no backend of my own:** each device writes its own file to the player's Google
-  Drive; version vectors tell replaced from parallel edits, a conflict asks the player which version to
-  keep, and randomized multi-device tests check that nothing is lost ([how](#3--an-app-without-a-server)).
-- **A stateless token service** on Cloudflare's free plan keeps Google's permission renewed without
-  storing anything.
-- **250+ tests**, type-checked and linted in CI.
+and shields. The UI is in Hungarian, like the game. Under the hood it's a local-first app with a pure rules
+engine, fed by a rulebook turned into data with an OCR + LLM pipeline ([how it was built](#how-it-was-built)).
 
 ## Features
 
@@ -134,7 +126,7 @@ On a phone the sheet becomes swipeable pages; on an iPad or a desktop it spreads
 default, with a light theme a tap away.
 
 **Install it like an app.** There's no app store involved: open the site and add it to your home screen
-([how](#use-it)). It then starts full screen with its own icon, like any other app.
+([how](#get-started)). It then starts full screen with its own icon, like any other app.
 
 **Works offline.** The first visit stores the whole app on the device, the complete compendium included
 (under 3 MB). After that the sheet, the builder and the compendium all work without a connection, so a
@@ -158,7 +150,92 @@ same on your phone, tablet and computer:
 of all of them is one tap away, and the file can go straight to iCloud Drive, Google Drive or Files.
 Importing never overwrites anything, and single characters can be exported to share with someone.
 
+## Let your AI do the bookkeeping
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ai-dark.webp">
+  <img src="docs/assets/ai-light.webp" width="620" alt="Two phones: on one, Claude levels the elf bard up to level 2 through the Codex Magica connector; on the other, the character list shows the bard at level 2, the AI chip and the notice „Claude módosította”">
+</picture>
+</div>
+
+Ask Claude, ChatGPT or another AI app to level up a character or build an NPC. The AI uses the same rules
+engine as the builder and never overwrites your own edits, and the app tells you which character it
+changed. It works while the app is open, through a small relay of your own on a free Cloudflare account
+([connect yours](#get-started)).
+
+## Get started
+
+**Open it.** Go to **[codex-magica.github.io](https://codex-magica.github.io/)**. It
+runs in any current browser (iPhone and iPad: iOS 15.4 or later), and there's nothing to sign up for.
+
+**Add it to your home screen.**
+
+| Device | How |
+|---|---|
+| iPhone, iPad | in Safari: **Share → Add to Home Screen** |
+| Android | in Chrome: **⋮ → Install app** (or **Add to Home screen**) |
+| Computer | in Chrome or Edge: the install icon at the right end of the address bar; in Safari on a Mac: **File → Add to Dock** |
+
+Installing also makes the browser more likely to keep the app's storage for good, Safari especially.
+
+**Sync or back up.** To use your characters on more than one device, tap **Google Drive** on the roster
+and turn it on. Either way, tap **Exportálás** (export) now and then. On a phone or tablet it opens
+the share sheet, so the file can go straight to iCloud Drive, Google Drive or Files. **Importálás**
+(import) restores it on the same or another device, and never overwrites anything. Single characters can
+be sent to someone the same way: character menu → **Exportálás fájlba** (export).
+
+**Connect your AI.**
+
+1. Once, on a computer, deploy your own relay with `npx tabwire-relay deploy`. It takes Node.js and a free
+   Cloudflare account ([guide](https://marcigo36.github.io/tabwire-mcp/setup?app=Codex%20Magica)).
+2. In each browser you use the app in, tap **AI-asszisztens** at the bottom of the roster, paste the relay's
+   address and connect with your passphrase.
+3. Add the address the app shows to your AI app, and sign in with the same passphrase. In Claude: **Settings ›
+   Connectors › Add custom connector**, which also works in Claude's phone apps. ChatGPT, VS Code and other
+   apps that take remote MCP servers should work too ([which ones](https://marcigo36.github.io/tabwire-mcp/#works-with)).
+
+On a phone, keep the app on screen while the AI works.
+
+**Host your own copy (free, a few clicks).**
+
+- **GitHub Pages:** fork this repository (name the fork `codex-magica`) and enable workflows in the fork's **Actions** tab. In its
+  settings choose **Pages → Source: GitHub Actions** and add the Actions variable `DEPLOY_PAGES` = `true`,
+  then run **Deploy to GitHub Pages** once from the Actions tab. After that every push to `main` deploys to
+  `https://<you>.github.io/codex-magica/` ([workflow](.github/workflows/deploy.yml)). For a custom domain,
+  also set the variables `BASE_PATH` = `/` and `SITE_URL` = your address (for link previews).
+- **Cloudflare Pages, Netlify, or any static host** (these also work with private repositories): build
+  command `npm run build`, output folder `dist`.
+- **Google Drive sync** needs a Google OAuth client ID of your own and the token service in `worker/`,
+  deployed to Cloudflare's free plan. Both are free and take about half an hour:
+  [docs/google-drive-sync.md](docs/google-drive-sync.md). Without them, your copy simply has no sync
+  button, and everything else works the same.
+- **The AI connection** needs nothing from your copy: each user connects their own relay, and it works
+  with your copy's address as it is.
+
+## Found a mistake?
+
+The text comes from OCR of a low-resolution scan and was proofread by hand, but errors can remain. If you spot
+a typo, a wrong table value or a rule the app calculates differently from the book, please
+[open an issue](https://github.com/codex-magica/codex-magica.github.io/issues/new/choose) (there's a form for it) with the
+page or chapter and what the book says. Pull requests are welcome too.
+
 ## How it was built
+
+**In short:**
+
+- **A 514-page scanned rulebook turned into data** by an OCR + LLM pipeline, then proofread by hand
+  ([how](#1--from-a-scanned-pdf-to-markdown)).
+- **A pure rules engine:** every value on the sheet is recomputed from the character's per-level decisions,
+  with its provenance, and golden snapshot tests pin the rules ([how](#2--from-text-to-a-rules-engine)).
+- **Local-first sync with no backend of my own:** each device writes its own file to the player's Google
+  Drive; version vectors tell replaced from parallel edits, a conflict asks the player which version to
+  keep, and randomized multi-device tests check that nothing is lost ([how](#3--an-app-without-a-server)).
+- **A stateless token service** on Cloudflare's free plan keeps Google's permission renewed without
+  storing anything.
+- **AI agents in the open tab:** MCP tools that run the app's own code in the player's browser
+  ([how](#4--ai-agents-through-the-open-tab)).
+- **Hundreds of tests**, type-checked and linted in CI.
 
 ### 1 · From a scanned PDF to Markdown
 
@@ -257,61 +334,33 @@ flowchart LR
   never sees Drive data. Setup, details and the
   options weighed: [docs/google-drive-sync.md](docs/google-drive-sync.md).
 
-### 4 · How I worked
+### 4 · AI agents through the open tab
+
+```mermaid
+flowchart LR
+    AI["AI app<br/>Claude, ChatGPT…"] -->|"MCP"| R["Player's own relay<br/>Cloudflare Worker"]
+    R <-->|"WebSocket"| T["Open Codex Magica tab<br/>the tools run here"]
+    T --> E["Rules engine · roster<br/>(+ Drive sync)"]
+    classDef default fill:#8b93a10d,stroke:#8b93a199,stroke-width:1px
+    classDef input fill:#b198691a,stroke:#b19869b3,stroke-width:1px
+    classDef output fill:#5b7fb51a,stroke:#5b7fb5b3,stroke-width:1px
+    class AI input
+    class E output
+```
+
+- **The tab is the server.** With [`@tabwire/page`](https://github.com/marcigo36/tabwire-mcp) the app
+  offers its tools over MCP (read, check and save characters, search the rules). The player's relay
+  forwards each call to the open tab, where it runs the app's own code.
+- **The sync's safeguards, reused.** A save carries the version the AI read, so a parallel edit becomes
+  a conflict for the player to answer, never an overwrite.
+
+### 5 · How I worked
 
 I built this with AI coding assistants (Claude). I set the direction, the architecture and the game's
 rules, checked the data against the book, and reviewed the changes; the commits made together with an
 assistant are marked as co-authored. The PDF pipeline above also uses LLMs, as described there.
 
-### 5 · Hosting
-
-The app is a static, offline-capable build (a service worker precaches everything), so any static host
-works. This repository deploys itself to GitHub Pages with a GitHub Actions workflow, and a fork can do the
-same in a few clicks; see [Use it](#use-it).
-
-## Use it
-
-**Open it.** Go to **[codex-magica.github.io](https://codex-magica.github.io/)**. It
-runs in any current browser (iPhone and iPad: iOS 15.4 or later), and there's nothing to sign up for.
-
-**Add it to your home screen.**
-
-| Device | How |
-|---|---|
-| iPhone, iPad | in Safari: **Share → Add to Home Screen** |
-| Android | in Chrome: **⋮ → Install app** (or **Add to Home screen**) |
-| Computer | in Chrome or Edge: the install icon at the right end of the address bar; in Safari on a Mac: **File → Add to Dock** |
-
-Installing also makes the browser more likely to keep the app's storage for good, Safari especially.
-
-**Sync or back up.** To use your characters on more than one device, tap **Google Drive** on the roster
-and turn it on. Either way, tap **Exportálás** (export) now and then. On a phone or tablet it opens
-the share sheet, so the file can go straight to iCloud Drive, Google Drive or Files. **Importálás**
-(import) restores it on the same or another device, and never overwrites anything. Single characters can
-be sent to someone the same way: character menu → **Exportálás fájlba** (export).
-
-**Host your own copy (free, a few clicks).**
-
-- **GitHub Pages:** fork this repository (name the fork `codex-magica`) and enable workflows in the fork's **Actions** tab. In its
-  settings choose **Pages → Source: GitHub Actions** and add the Actions variable `DEPLOY_PAGES` = `true`,
-  then run **Deploy to GitHub Pages** once from the Actions tab. After that every push to `main` deploys to
-  `https://<you>.github.io/codex-magica/` ([workflow](.github/workflows/deploy.yml)). For a custom domain,
-  also set the variables `BASE_PATH` = `/` and `SITE_URL` = your address (for link previews).
-- **Cloudflare Pages, Netlify, or any static host** (these also work with private repositories): build
-  command `npm run build`, output folder `dist`.
-- **Google Drive sync** needs a Google OAuth client ID of your own and the token service in `worker/`,
-  deployed to Cloudflare's free plan. Both are free and take about half an hour:
-  [docs/google-drive-sync.md](docs/google-drive-sync.md). Without them, your copy simply has no sync
-  button, and everything else works the same.
-
-## Found a mistake?
-
-The text comes from OCR of a low-resolution scan and was proofread by hand, but errors can remain. If you spot
-a typo, a wrong table value or a rule the app calculates differently from the book, please
-[open an issue](https://github.com/codex-magica/codex-magica.github.io/issues/new/choose) (there's a form for it) with the
-page or chapter and what the book says. Pull requests are welcome too.
-
-## Getting started (development)
+## Development
 
 Requires Node.js 22.12 or newer.
 
@@ -343,6 +392,7 @@ src/
 ├── data/            typed rules data transcribed from the book (spells, weapons, armor…)
 ├── book/            not distributed: local output of the PDF pipeline (the app does not read it)
 ├── state/           roster storage (localStorage), migrations, import/export, Google Drive sync
+├── ai/              tools for AI agents over Tabwire: characters, rules search, format guide, notices
 ├── ui/              React + Chakra UI screens: welcome, sheet, builder, compendium
 └── fonts/           Crimson Pro, plus a few symbols from EB Garamond (OFL)
 source_material/
@@ -356,6 +406,7 @@ docs/                Drive sync and PDF pipeline write-ups, icon sources, README
 
 **App:** React 19 · TypeScript 7 · Chakra UI 2 · Emotion · Vite 8 · vite-plugin-pwa (Workbox)<br>
 **Storage:** localStorage · JSON import/export · optional Google Drive sync (Google Identity Services, Drive REST API, app-data folder)<br>
+**AI agents:** Tabwire (`@tabwire/page`) · Model Context Protocol<br>
 **Pipeline:** tesseract (`hun`) · ImageMagick · LLM agents (Claude Haiku for prose, Sonnet for tables)<br>
 **Tooling:** Vitest · Oxlint · GitHub Actions
 
@@ -364,7 +415,7 @@ docs/                Drive sync and PDF pipeline write-ups, icon sources, README
 The **code** in this repository is open source under the [MIT License](LICENSE).
 
 The [privacy notice](https://codex-magica.github.io/privacy.html) describes what the optional Google Drive
-sync does with your data.
+sync and AI connection do with your data.
 
 The **M.A.G.U.S. content** is **not** covered by that license and remains the property of its respective
 rights holders, as do the game's names and terms. The rules data in `src/data/` was transcribed and

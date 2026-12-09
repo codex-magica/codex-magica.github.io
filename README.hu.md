@@ -9,16 +9,17 @@
 
 **Digitális kompendium és karakterlap a _M.A.G.U.S. Új Törvénykönyv_ szabályrendszeréhez.**
 
-Böngészőben fut · telepíthető a kezdőképernyőre · internet nélkül is működik · választható szinkron a saját Google Drive-oddal
+Böngészőben fut · AI-asszisztenssel is használható · telepíthető a kezdőképernyőre · internet nélkül is működik · választható szinkron a saját Google Drive-oddal
 
 [**Az alkalmazás megnyitása**](https://codex-magica.github.io/) · [English](README.md) · **Magyar**
 
-[Amit tud](#amit-tud) · [Telepítés](#hogyan-használhatod) · [Hogyan készült?](#hogyan-készült)
+[Amit tud](#amit-tud) · [AI-asszisztens](#bízd-a-papírmunkát-az-ai-ra) · [Telepítés](#hogyan-használhatod) · [Hogyan készült?](#hogyan-készült)
 
 [![CI](https://github.com/codex-magica/codex-magica.github.io/actions/workflows/ci.yml/badge.svg)](https://github.com/codex-magica/codex-magica.github.io/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
 ![React 19](https://img.shields.io/badge/React_19-149ECA?logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+[![MCP](https://img.shields.io/badge/MCP-1A1A1A?logo=modelcontextprotocol&logoColor=white)](#bízd-a-papírmunkát-az-ai-ra)
 ![PWA: internet nélkül is](https://img.shields.io/badge/PWA-internet_n%C3%A9lk%C3%BCl_is-5A0FC8?logo=pwa&logoColor=white)
 [![Kód licenc: MIT](https://img.shields.io/badge/k%C3%B3d-MIT-6E7781)](LICENSE)
 
@@ -28,8 +29,10 @@ Böngészőben fut · telepíthető a kezdőképernyőre · internet nélkül is
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
-  <img src="docs/assets/hero-light.webp" alt="Egy első szintű elf bárd karakterlapja">
+  <img src="docs/assets/hero-light.webp" alt="Egy 2. szintű elf bárd karakterlapja: tulajdonságok, harcértékek, képzettségek, bárdvarázslatok és felszerelés, csatlakoztatott AI-asszisztenssel">
 </picture>
+
+<p align="center"><b>🤖 Az AI-asszisztenseddel is működik:</b> kérd meg a Claude-ot, a ChatGPT-t vagy más AI-alkalmazást, hogy léptessen szintet egy karakterrel, vagy készítsen egy NJK-t, az alkalmazás saját szabályai szerint. <a href="#bízd-a-papírmunkát-az-ai-ra">Így működik</a></p>
 
 ## Mi ez?
 
@@ -49,6 +52,8 @@ Ezekre készült ez az alkalmazás:
 - 🧙 **Karakteralkotó:** faj, kaszt, iskola, hátterek, pontvásárlás, szintenkénti képzettségvásárlás és
   szintlépés. A KAP-költségeket, a tulajdonság-előfeltételeket és a kaszt által adott képzettségeket a
   program számolja. A KM ugyanígy használhatja a mesélői karakterek (NJK-k) elkészítéséhez.
+- 🤖 **Az AI-asszisztensed is használhatja:** a Claude vagy más AI-alkalmazás szintet léptethet a
+  karaktereiddel, és NJK-kat készíthet neked ugyanazzal a szabálymotorral, amíg az alkalmazás nyitva van.
 - 📜 **Karakterlap az asztalhoz:** ÉP, FP, Mana, Pszi és Kegy, állapotok, fegyverek, vértek, társállatok.
   Telefonon, iPaden és gépen is jól használható.
 - 📱 **Bárhová magaddal viheted:** alkalmazásbolt nélkül telepíthető a kezdőképernyőre, internet nélkül is
@@ -70,6 +75,8 @@ Benne van 12 kaszt, 6 faj, 83 képzettség, 636 varázslat, fohász és pszi dis
 - **KM-eszközök:** egyedi kaszt, szintenkénti KM-jutalmak és módosítók, egyedi képességek saját
   szabályszöveggel.
 - **Házi szabály:** választható átdolgozott képzettségrendszer (karakterenként, a létrehozáskor rögzítve).
+- **AI-asszisztens:** a Claude, a ChatGPT vagy más AI-alkalmazás a kérésedre szintet léptet egy karakterrel,
+  vagy NJK-t készít ([részletek](#bízd-a-papírmunkát-az-ai-ra)).
 
 ## Telefonon, tableten, gépen
 
@@ -110,6 +117,21 @@ szinkront, és a karaktereid a telefonodon, a tableteden és a gépeden is ugyan
 Drive-ba vagy a Fájlokba mehet. Az importálás sosem ír felül semmit, egy-egy karakter pedig exportálható és
 elküldhető másnak.
 
+## Bízd a papírmunkát az AI-ra
+
+<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/ai-dark.webp">
+  <img src="docs/assets/ai-light.webp" width="620" alt="Két telefon: az egyiken a Claude a Codex Magica összekötőn keresztül 2. szintre lépteti az elf bárdot, a másikon a karakterlistán a 2. szintű bárd, az AI-jelzés és a „Claude módosította” értesítés látszik">
+</picture>
+</div>
+
+Kérd meg a Claude-ot, a ChatGPT-t vagy más AI-alkalmazást, hogy léptessen szintet egy karakterrel, vagy
+készítsen egy NJK-t. Az AI ugyanazzal a szabálymotorral dolgozik, mint a karakteralkotó, a saját
+módosításaidat nem írja felül, és az alkalmazás jelzi, melyik karaktert módosította. Amíg az alkalmazás
+nyitva van, egy saját közvetítőszerveren (relay) keresztül kapcsolódik hozzá, amely egy ingyenes
+Cloudflare-fiókon fut ([csatlakoztatás](#hogyan-használhatod)).
+
 ## Hogyan használhatod?
 
 **Megnyitás.** Nyisd meg a **[codex-magica.github.io](https://codex-magica.github.io/)**
@@ -132,6 +154,19 @@ Google Drive-ba vagy a Fájlokba mehet. Az **Importálás** gombbal visszaállí
 eszközön is, és sosem ír felül semmit. Egy-egy karaktert ugyanígy elküldhetsz valakinek (karakter menü →
 **Exportálás fájlba**).
 
+**AI-asszisztens csatlakoztatása.**
+
+1. Egyszer, egy számítógépen telepítsd a saját közvetítőszerveredet az `npx tabwire-relay deploy`
+   paranccsal. Ehhez Node.js és egy ingyenes Cloudflare-fiók kell ([útmutató](https://marcigo36.github.io/tabwire-mcp/setup?app=Codex%20Magica), angolul).
+2. Minden böngészőben, amelyben az alkalmazást használod, koppints a karakterlista alján az
+   **AI-asszisztens** linkre, add meg a közvetítőszerver címét, és csatlakozz a jelszavaddal.
+3. A megjelenő címet add hozzá az AI-alkalmazásodhoz, és ugyanezzel a jelszóval jelentkezz be. A
+   Claude-ban: **Settings › Connectors › Add custom connector**; így a Claude telefonos alkalmazásaiban is
+   működik. A ChatGPT-vel, a VS Code-dal és más, távoli MCP-szervert fogadó alkalmazással is működnie kell
+   ([melyikkel](https://marcigo36.github.io/tabwire-mcp/#works-with)).
+
+Telefonon tartsd a képernyőn az alkalmazást, amíg az AI dolgozik.
+
 **Saját példány, ingyen.** Forkold a repót (a forknak add a `codex-magica` nevet), és a fork **Actions** fülén engedélyezd a workflow-kat. A
 fork beállításaiban válaszd a **Pages → Source: GitHub Actions** lehetőséget, vegyél fel egy
 `DEPLOY_PAGES` = `true` Actions-változót, majd az Actions fülön futtasd le egyszer a **Deploy to GitHub
@@ -141,7 +176,8 @@ Pages** workflow-t. Ezután minden módosítás után magától frissül a
 build parancs `npm run build`, mappa `dist`. A Google Drive-szinkronhoz saját Google OAuth-ügyfélazonosító és egy ingyenes Cloudflare-függvény (a `worker/`
 mappában) kell. Mindkettő ingyenes, és nagyjából fél óra alatt beállítható:
 [docs/google-drive-sync.md](docs/google-drive-sync.md) (angolul). Enélkül a saját példányodban egyszerűen nincs
-szinkron gomb, minden más ugyanúgy működik.
+szinkron gomb, minden más ugyanúgy működik. Az AI-kapcsolathoz a saját példányodban nem kell semmit
+beállítani: mindenki a saját közvetítőszerverét csatlakoztatja.
 
 **Saját gépen, fejlesztéshez.** [Node.js](https://nodejs.org) 22.12 vagy újabb kell:
 
@@ -176,12 +212,15 @@ játékos Google Drive-jával dolgozik: minden eszköz a saját fájljába ír, 
 melyik változat folytatása, így semmi sem íródik felül észrevétlenül. Erről is a
 [fő README-ben](README.md#3--an-app-without-a-server) lehet bővebben olvasni.
 
+Az AI-hozzáférés a [Tabwire](https://marcigo36.github.io/tabwire-mcp/) könyvtárral készült: az AI kéréseit a nyitott lap hajtja végre, az
+alkalmazás saját kódjával ([részletek](README.md#4--ai-agents-through-the-open-tab)).
+
 ## Köszönet és jogok
 
 A repóban található **forráskód** [MIT licenc](LICENSE) alatt szabadon felhasználható.
 
 Az [adatvédelmi tájékoztató](https://codex-magica.github.io/privacy.html) leírja, hogyan kezeli az adataidat
-a választható Google Drive-szinkron.
+a választható Google Drive-szinkron és AI-kapcsolat.
 
 A **M.A.G.U.S. tartalom**, valamint a játék nevei és fogalmai **nem** tartoznak e licenc alá, azok a
 jogosultak szellemi tulajdonát képezik. Az `src/data/` mappában lévő szabályadatokat a szabálykönyvből írtuk

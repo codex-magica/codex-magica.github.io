@@ -1,0 +1,168 @@
+{
+ "activeWeapon": "rapír",
+ "armor": "bőrpáncél",
+ "backgrounds": [],
+ "class": "Bárd",
+ "companions": [
+  {
+   "ep": 21,
+   "fp": 35,
+   "id": "comp_szelfuto",
+   "name": "Villám",
+   "preset": "lo-utazo",
+   "species": "Ló — Utazó / egyéb",
+   "stats": {
+    "asztralME": 0,
+    "epMax": 25,
+    "fpMax": 35,
+    "idoigeny": "4",
+    "ke": 16,
+    "mentalME": 0,
+    "meregEllenallas": 3,
+    "meret": "3",
+    "sebLevego": 0,
+    "sebSzaraz": 60,
+    "sebViz": 20,
+    "sebzes": "1k10",
+    "te": 25,
+    "termet": "N",
+    "tp": "",
+    "ve": 50
+   }
+  }
+ ],
+ "concept": "Vándorló elf énekmondó",
+ "fok4Bonuses": [
+  {
+   "skill": "Tapasztalati mágia",
+   "stat": "Intelligencia",
+   "subtype": "bárd"
+  }
+ ],
+ "id": "c_bard",
+ "identity": {
+  "ageCategory": "Ifjúkor",
+  "alignment": "Élet",
+  "homeland": "Erion",
+  "sex": "male"
+ },
+ "inventory": [],
+ "inventoryText": "lant\nutazóköpeny\n2 fáklya\nkötél (10 láb)\n12 ezüst",
+ "kmAdjustments": [],
+ "levels": [
+  {
+   "allocations": [
+    {
+     "points": 4,
+     "target": "Fp"
+    },
+    {
+     "points": 6,
+     "target": "HM"
+    },
+    {
+     "points": 4,
+     "target": "Mana"
+    }
+   ],
+   "hmAssignments": [
+    {
+     "amount": 1,
+     "channel": "KÉ"
+    },
+    {
+     "amount": 1,
+     "channel": "TÉ"
+    },
+    {
+     "amount": 2,
+     "channel": "VÉ"
+    },
+    {
+     "amount": 2,
+     "channel": "CÉ"
+    }
+   ],
+   "level": 1,
+   "skillPurchases": [
+    {
+     "from": 0,
+     "skill": "Úszás",
+     "to": 2
+    },
+    {
+     "from": 0,
+     "skill": "Futás",
+     "to": 2
+    }
+   ],
+   "statIncreases": []
+  },
+  {
+   "allocations": [],
+   "hmAssignments": [],
+   "level": 2,
+   "skillPurchases": [
+    {
+     "skill": "Tapasztalati mágia",
+     "subtype": "bárd",
+     "to": 4
+    },
+    {
+     "skill": "Művészetek",
+     "subtype": "éneklés",
+     "to": 4
+    },
+    {
+     "skill": "Művészetek",
+     "subtype": "zenélés",
+     "to": 4
+    },
+    {
+     "skill": "Legendaismeret",
+     "to": 3
+    },
+    {
+     "skill": "Lélektan",
+     "to": 3
+    },
+    {
+     "skill": "Hangutánzás",
+     "to": 3
+    },
+    {
+     "skill": "Szexuális kultúra",
+     "to": 3
+    }
+   ],
+   "statIncreases": []
+  }
+ ],
+ "name": "Yhendorn Ularis",
+ "pointBuy": {
+  "Akaraterő": 12,
+  "Asztrál": 12,
+  "Egészség": 13,
+  "Erő": 12,
+  "Gyorsaság": 16,
+  "Intelligencia": 15,
+  "Karizma": 16,
+  "Állóképesség": 12,
+  "Érzékelés": 12,
+  "Ügyesség": 15
+ },
+ "race": "Elf",
+ "schemaVersion": 1,
+ "selections": {
+  "iskola": "Vándorló dalnok"
+ },
+ "vitalsState": {
+  "Fp": 19,
+  "Mana": 3,
+  "Ép": 9
+ },
+ "weapons": [
+  "rapír",
+  "tőr"
+ ]
+}

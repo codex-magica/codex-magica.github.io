@@ -5,13 +5,15 @@
 //
 // Options:
 //   --url <address>     use a running app (e.g. http://localhost:3000) instead of building one
-//   --only a,b          only these images (hero, breakdown, spell, search, reader, creator, mobile)
+//   --only a,b          only these images (hero, breakdown, spell, search, reader, creator, mobile, ai)
 //   --out <folder>      where the WebP files go (default: docs/assets)
 //   --phone <style>     the phone frame for "mobile": modern (default), stacked or classic
 //   CHROME=<path>       the Chrome to use (default: Google Chrome's usual place on macOS)
 //
 // Needs Google Chrome, and the app's own dependencies (npm install in the repo root: it builds the app
 // with the repo's Vite). The images are written only when every one of them was taken without errors.
+// "hero", "ai" and "mobile" also run a local relay (the AI chip shows once connected) and the dev server:
+// see ai.mjs.
 import { spawn } from "node:child_process";
 import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -19,6 +21,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 import { THEME, baseCss, cardFrame, phonesFrame, windowFrame, PHONE_STYLES } from "./frames.mjs";
+import { connect as connectAi, shootAi, shootHero, startAi } from "./ai.mjs";
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "../..");
@@ -154,13 +157,8 @@ async function endOnWholeContent(page) {
 }
 
 // Each scene: how to get there, what to keep, and the frame. `clip`: the part of the viewport kept (CSS px).
+// ("hero" and "ai" are in ai.mjs.)
 const SCENES = [
-  {
-    name: "hero",
-    view: DESKTOP,
-    go: (p) => openCharacter(p, "Yhendorn Ularis"),
-    frame: (src) => windowFrame(src, 1040),
-  },
   {
     name: "breakdown",
     view: DESKTOP,
@@ -239,6 +237,7 @@ async function compose(browser, work, name, mode, html, extraCss = "") {
 
 // ── run ───────────────────────────────────────────────────────────────────────────────────────────
 const app = await startApp();
+const ai = want("hero") || want("ai") || want("mobile") ? await startAi({ root: ROOT, here: HERE }) : null;
 const work = mkdtempSync(join(tmpdir(), "cm-shots-"));
 const browser = await puppeteer.launch({
   executablePath: CHROME,
@@ -260,6 +259,7 @@ try {
     if (want("mobile")) {
       await page.setViewport(PHONE_VIEW);
       await open(page, app.url, mode);
+      await connectAi(browser, page, ai);
       await openCharacter(page, "Yhendorn Ularis");
       const shots = [];
       for (const i of [1, 2, 3]) {
@@ -272,6 +272,10 @@ try {
       const { css, body } = phonesFrame(THEME[mode], PHONE, shots);
       await compose(browser, work, "mobile", mode, body, css);
     }
+    if (want("hero")) await shootHero({ browser, page, ai, mode, work, here: HERE, open, openCharacter, compose, desktopView: DESKTOP });
+    if (want("ai")) {
+      await shootAi({ browser, page, ai, mode, work, here: HERE, open, phonesFrame, theme: THEME[mode], phoneStyle: PHONE, compose, phoneView: PHONE_VIEW });
+    }
   }
   if (errors.length) throw new Error(`page errors, nothing written: ${errors.join(" | ")}`);
   mkdirSync(OUT, { recursive: true });
@@ -282,5 +286,6 @@ try {
 } finally {
   await browser.close();
   app.stop();
+  ai?.stop();
   rmSync(work, { recursive: true, force: true });
 }

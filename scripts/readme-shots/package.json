@@ -1,12 +1,13 @@
 {
   "name": "codex-magica-readme-shots",
   "private": true,
-  "description": "Takes the README screenshots (docs/assets/*.webp) from a production build of the app.",
+  "description": "Takes the README screenshots (docs/assets/*.webp) from a production build of the app (the ai image: the dev server, with a local relay).",
   "type": "module",
   "scripts": {
     "shots": "node shoot.mjs"
   },
   "devDependencies": {
-    "puppeteer-core": "26.0.0"
+    "puppeteer-core": "26.0.0",
+    "tabwire-relay": "0.1.0"
   }
 }
