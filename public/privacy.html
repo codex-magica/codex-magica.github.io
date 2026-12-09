@@ -66,6 +66,26 @@
       <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API Services
       User Data Policy</a> előírásai szerint, a Limited Use követelményeket is beleértve.</p>
 
+    <h2>AI-asszisztens (ha csatlakoztatod)</h2>
+    <ul>
+      <li>Alapból ki van kapcsolva. Csak akkor működik, ha a karakterlistán az AI-asszisztens linkkel csatlakoztatod
+        a böngésződet a saját közvetítőszerveredhez (relay), és a megjelenő címet hozzáadod egy AI-alkalmazáshoz,
+        például a Claude-hoz vagy a ChatGPT-hez.</li>
+      <li>A közvetítőszerver a tiéd: te telepíted a saját Cloudflare-fiókodra, és csak a te jelszavaddal lehet
+        csatlakozni hozzá. Mi nem üzemeltetjük, és semmilyen adat nem jut el hozzánk.</li>
+      <li>Amikor az AI-alkalmazásod használja a Codex Magicát, azok a karakteradatok, amelyeket elolvas vagy
+        módosít, a böngésződből a közvetítőszervereden keresztül az AI-alkalmazáshoz kerülnek. Ott annak a
+        szolgáltatónak (például az Anthropicnak vagy az OpenAI-nak) az adatvédelmi szabályai érvényesek.</li>
+      <li>A közvetítőszerver továbbítja a kéréseket, de a karaktereidet nem tárolja. Csak a bejelentkezésekhez
+        szükséges adatokat (a csatlakoztatott böngészők és AI-alkalmazások hozzáférési kódjait) és az alkalmazás
+        által kínált eszközök listáját őrzi meg. A Cloudflare a működéshez kezeli a kérések technikai adatait,
+        például az IP-címet; erre a <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare adatvédelmi szabályzata</a> vonatkozik.</li>
+      <li>Ezen az eszközön a böngésződ megjegyzi a közvetítőszerver címét és a böngésző hozzáférési kódját.</li>
+      <li>A kapcsolatot az AI-asszisztens ablakban, a „Böngésző leválasztása” gombbal bonthatod. Az AI-alkalmazásodból
+        annak beállításaiban távolíthatod el az összekötőt, a közvetítőszervert pedig a Cloudflare-fiókodból
+        törölheted.</li>
+    </ul>
+
     <h2>Kapcsolat</h2>
     <p>Kérdés vagy kérés esetén nyiss egy issue-t a projekt GitHub-oldalán:
       <a href="https://github.com/codex-magica/codex-magica.github.io/issues" rel="noopener">github.com/codex-magica/codex-magica.github.io</a>.</p>
@@ -111,6 +131,24 @@
     <p>Codex Magica's use of information received from Google APIs is limited to syncing your characters and adheres
       to the <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Google API
       Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+    <h2>AI assistant (if you connect one)</h2>
+    <ul>
+      <li>It's off by default. It only works once you connect your browser to your own relay with the AI-asszisztens
+        link on the character list, and add the address it shows to an AI app, such as Claude or ChatGPT.</li>
+      <li>The relay is yours: you deploy it to your own Cloudflare account, and only your passphrase connects to it.
+        We don't run it, and no data reaches us.</li>
+      <li>When your AI app uses Codex Magica, the character data it reads or changes goes from your browser, through
+        your relay, to the AI app. There, that provider's privacy terms apply (for example Anthropic's or
+        OpenAI's).</li>
+      <li>The relay forwards the requests but doesn't store your characters. It keeps only what sign-in needs (the
+        access tokens of the connected browsers and AI apps) and the list of tools the app offers. Cloudflare
+        processes the technical data of the requests, such as IP addresses, to run it; the
+        <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare Privacy Policy</a> applies to that.</li>
+      <li>On this device, your browser keeps the relay's address and this browser's access token.</li>
+      <li>Disconnect with "Böngésző leválasztása" (disconnect this browser) in the AI-asszisztens window. Remove the
+        connector in your AI app's settings, and delete the relay from your Cloudflare account.</li>
+    </ul>
 
     <h2>Contact</h2>
     <p>For questions or requests, open an issue on the project's GitHub page:
