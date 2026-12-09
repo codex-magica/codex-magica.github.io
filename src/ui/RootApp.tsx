@@ -17,6 +17,9 @@ import { useDriveSync } from "../state/useDriveSync";
 import { createBlankRecord } from "../state/storage";
 import { refreshStatusTint } from "./statusTint";
 import { CharacterRecord } from "../model/character";
+import { setEditorOpen } from "../ai/tabwire";
+import { AiNotices } from "../ai/AiNotices";
+import { isAiDeleted } from "../ai/aiActivity";
 
 // Shown while saving to this device fails (storage full or blocked): edits aren't kept then, so the
 // player must know, and can take everything saved so far to a file. Below the screens' top bar (never over
@@ -62,6 +65,7 @@ export const RootApp: React.FC = () => {
   const [screen, setScreen] = useState<"roster" | "sheet" | "compendium">("roster");
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [creator, setCreator] = useState<{ mode: CreatorMode; record: CharacterRecord } | null>(null);
+  useEffect(() => setEditorOpen(creator !== null), [creator]); // an AI's changes wait while it's open
   // the conflicts the player put off (closed the popup): asked again when the app is next opened, or when
   // another one arrives
   const [conflictsLater, setConflictsLater] = useState<string | null>(null);
@@ -86,7 +90,7 @@ export const RootApp: React.FC = () => {
   const [rosterNotice, setRosterNotice] = useState<string | null>(null);
   useEffect(() => {
     if (screen === "sheet" && !current) {
-      if (currentId && lastName.current)
+      if (currentId && lastName.current && !isAiDeleted(currentId))
         setRosterNotice(
           `„${lastName.current}” karakterlapja bezárult, mert a karaktert közben törölték egy másik eszközön.` +
             (drive.enabled && drive.backups ? " Ha tévedés volt, a Google Drive ablakban, a biztonsági másolatok közül visszaállíthatod." : "")
@@ -180,6 +184,7 @@ export const RootApp: React.FC = () => {
           onClose={() => setConflictsLater(conflictKey(roster.conflicts))}
         />
       )}
+      <AiNotices onOpen={(id) => { setCurrentId(id); go("sheet"); }} />
       {roster.saveFailed && <SaveFailedBanner onExport={() => void exportBackupFile(rosterStore().getState().records)} />}
       <DriveHopNotice hop={hop} onDismiss={drive.dismissHop} />
       <UpdateBanner paused={creator !== null || drive.hop !== null} required={drive.needsUpdate} />

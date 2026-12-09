@@ -17,6 +17,7 @@ import { DriveSyncApi } from "../state/useDriveSync";
 import { CloudIcon, DriveSyncModal } from "./DriveSyncModal";
 import { AttentionKind, driveAttention, driveStatusLine } from "../state/driveStatus";
 import { Callout, CalloutAction } from "./Callout";
+import { AiConnectLink } from "../ai/AiConnectLink";
 
 interface Props {
   records: CharacterRecord[];
@@ -318,6 +319,8 @@ export const WelcomeScreen: React.FC<Props> = ({ records, onOpenCharacter, onNew
                 </Box>
               </>
             )}
+            <Text as="span" opacity={0.5} display={{ base: "none", sm: "inline" }} aria-hidden="true">·</Text>
+            <AiConnectLink />
             <Text as="span" opacity={0.5} display={{ base: "none", sm: "inline" }} aria-hidden="true">·</Text>
             <Box as="button" type="button" onClick={onOpenCredits} color="muted" fontSize="12px">Névjegy</Box>
           </HStack>

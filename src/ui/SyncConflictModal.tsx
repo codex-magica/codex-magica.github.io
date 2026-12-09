@@ -6,6 +6,7 @@ import { rulesFor } from "../model/rulesVariants";
 import { derive } from "../engine/derive";
 import { Conflict } from "../state/rosterStore";
 import { alternativeName, plainName } from "../state/driveMerge";
+import { isAiConflict } from "../ai/aiActivity";
 
 // A character changed differently on two devices (see rosterStore's Conflict): which version stays?
 // One conflict at a time; closing puts the decision off (the listed version stays meanwhile, and the
@@ -69,21 +70,28 @@ export const SyncConflictModal: React.FC<{
 }> = ({ conflict, remaining, onResolve, onClose }) => {
   const { main, alternatives } = conflict;
   const versions = [main, ...alternatives].sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+  // the AI saved over a version the player changed meanwhile: its change is the character now, the
+  // player's own is the other version
+  const ai = isAiConflict(main.id) && alternatives.length === 1;
   const label = (r: CharacterRecord, i: number) =>
-    `${versions.length === 2 ? (i === 0 ? "Az újabb változat" : "A régebbi változat") : `${i + 1}. változat`}${r === main ? " (most ez látható)" : ""}`;
+    ai
+      ? r === main ? "Az AI-asszisztens változata (most ez látható)" : "A te változatod"
+      : `${versions.length === 2 ? (i === 0 ? "Az újabb változat" : "A régebbi változat") : `${i + 1}. változat`}${r === main ? " (most ez látható)" : ""}`;
   const several = alternatives.length > 1;
   return (
     <ModalShell onClose={onClose} width="min(440px, 100%)" zIndex={60}>
       <Box p="22px" overflowY="auto" position="relative">
         <ModalCloseButton onClose={onClose} />
         <Heading fontSize="18px" fontWeight={700} color="fg" mb={2} pr="36px">
-          Szinkronütközés
+          {ai ? "Ütközés az AI módosításával" : "Szinkronütközés"}
         </Heading>
         <Text fontSize="14px" color="muted" lineHeight="1.55" mb={4}>
           <Text as="span" fontWeight={700} color="fg">
             „{main.name}”
           </Text>{" "}
-          {several ? "több eszközön" : "két eszközön"} is módosult, mielőtt szinkronizálódott volna. Melyik változat maradjon?
+          {ai
+            ? "közben itt is módosult, miközben az AI-asszisztens is dolgozott rajta. Melyik változat maradjon?"
+            : `${several ? "több eszközön" : "két eszközön"} is módosult, mielőtt szinkronizálódott volna. Melyik változat maradjon?`}
         </Text>
 
         {versions.map((r, i) => (

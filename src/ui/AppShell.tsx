@@ -12,6 +12,7 @@ import { Companion } from "../model/companions";
 import { isHomebrew, rulesFor } from "../model/rulesVariants";
 import { derive } from "../engine/derive";
 import { ZoneSwitch, DarkToggle } from "./controls";
+import { AiStatusChip } from "../ai/AiStatusChip";
 
 interface AppShellProps {
   record: CharacterRecord;
@@ -115,6 +116,7 @@ export const AppShell: React.FC<AppShellProps> = ({ record, onBack, onEdit, onLe
               <Text display={{ base: "none", md: "block" }} fontFamily="system-ui" fontSize="12px" color="fgFaint" whiteSpace="nowrap">{subLine}</Text>
               <Spacer />
               <HStack gap="8px">
+                <AiStatusChip />
                 <ActBtn onClick={onEdit} icon={<EditIcon boxSize="14px" />} label="Szerkesztés" />
                 <ActBtn onClick={onLevelup} icon={<ArrowUpIcon boxSize="16px" />} accent label="Szintlépés" />
                 {/* phones: dark mode stays reachable on the roster's bar — here it just eats space */}
@@ -124,6 +126,7 @@ export const AppShell: React.FC<AppShellProps> = ({ record, onBack, onEdit, onLe
           ) : (
             <>
               <Spacer />
+              <AiStatusChip />
               <DarkToggle />
             </>
           )}

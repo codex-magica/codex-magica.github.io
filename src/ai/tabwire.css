@@ -1,0 +1,11 @@
+/* Tabwire's connect dialog in the app's colours (the theme's accent tokens) and control radius. The dialog
+   is light or dark like the app (it reads the color-scheme Chakra sets from the app's switch), and the
+   accent follows the same switch: the light theme's darker accent (the main button's white text sits on
+   it), the dark theme's lighter one (only rings and the status mark). */
+tabwire-dialog {
+  --tabwire-accent: oklch(0.5 0.06 255);
+  --tabwire-radius: 9px;
+}
+:root[data-theme="dark"] tabwire-dialog {
+  --tabwire-accent: oklch(0.7 0.05 250);
+}
