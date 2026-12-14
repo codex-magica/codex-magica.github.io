@@ -71,8 +71,10 @@
       <li>Alapból ki van kapcsolva. Csak akkor működik, ha a karakterlistán az AI-asszisztens linkkel csatlakoztatod
         a böngésződet a saját közvetítőszerveredhez (relay), és a megjelenő címet hozzáadod egy AI-alkalmazáshoz,
         például a Claude-hoz vagy a ChatGPT-hez.</li>
-      <li>A közvetítőszerver a tiéd: te telepíted a saját Cloudflare-fiókodra, és csak a te jelszavaddal lehet
-        csatlakozni hozzá. Mi nem üzemeltetjük, és semmilyen adat nem jut el hozzánk.</li>
+      <li>A közvetítőszerver a tiéd, te telepíted a saját Cloudflare-fiókodra. Csak te csatlakozhatsz hozzá: a
+        jelszavaddal, vagy ha elfelejtetted, egy 15 percig érvényes kóddal, amelyet a számítógépeden az
+        <code>npx tabwire-relay code</code> paranccsal kérhetsz. A parancs a Cloudflare-bejelentkezéseddel igazolja,
+        hogy te vagy az. A közvetítőszervert nem mi üzemeltetjük, és semmilyen adat nem jut el hozzánk.</li>
       <li>Amikor az AI-alkalmazásod használja a Codex Magicát, azok a karakteradatok, amelyeket elolvas vagy
         módosít, a böngésződből a közvetítőszervereden keresztül az AI-alkalmazáshoz kerülnek. Ott annak a
         szolgáltatónak (például az Anthropicnak vagy az OpenAI-nak) az adatvédelmi szabályai érvényesek.</li>
@@ -136,8 +138,10 @@
     <ul>
       <li>It's off by default. It only works once you connect your browser to your own relay with the AI-asszisztens
         link on the character list, and add the address it shows to an AI app, such as Claude or ChatGPT.</li>
-      <li>The relay is yours: you deploy it to your own Cloudflare account, and only your passphrase connects to it.
-        We don't run it, and no data reaches us.</li>
+      <li>The relay is yours, deployed to your own Cloudflare account. Only you can connect to it: with your passphrase
+        or, if you've lost it, a 15-minute code you get by running <code>npx tabwire-relay code</code> on your
+        computer. The command checks it's you through your Cloudflare login. We don't run the relay, and no data
+        reaches us.</li>
       <li>When your AI app uses Codex Magica, the character data it reads or changes goes from your browser, through
         your relay, to the AI app. There, that provider's privacy terms apply (for example Anthropic's or
         OpenAI's).</li>
